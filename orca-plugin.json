@@ -1,0 +1,46 @@
+{
+  "manifestVersion": 2,
+  "id": "token-stats",
+  "name": "Token Stats",
+  "version": "1.0.0",
+  "description": "Track daily AI token usage, cache reads and 7-day trends from local agent logs or a custom JSON snapshot. 按日查看本机 AI 用量、缓存读取和模型分布。",
+  "license": "MIT",
+  "repository": "https://github.com/Aimark-dai/orca-token-stats",
+  "author": {
+    "name": "Aimark-dai",
+    "url": "https://github.com/Aimark-dai"
+  },
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "Token Stats for Orca with sample usage, cache share and a seven-day trend."
+  },
+  "screenshots": [
+    {
+      "path": "assets/preview-dark.png",
+      "alt": "Dark sidebar with a token breakdown, four models and a highlighted daily bar.",
+      "caption": "Dark theme · Sample data · 深色演示",
+      "theme": "dark"
+    },
+    {
+      "path": "assets/preview-light.png",
+      "alt": "Light sidebar with a cache-read gauge, four models and a date picker.",
+      "caption": "Light theme · Sample data · 浅色演示",
+      "theme": "light"
+    }
+  ],
+  "engines": { "orca": ">=1.4.246" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [{
+      "id": "token-stats",
+      "title": "Token Stats",
+      "icon": "bar-chart-3",
+      "entry": "src/panel.tsx",
+      "ui": "html"
+    }]
+  },
+  "capabilities": []
+}
